@@ -1,6 +1,6 @@
 # HA Device Notebook
 
-**Alpha preview — v0.1.1. Not yet tested on a live Home Assistant installation.**
+**Alpha preview — v0.1.1. Device Notes card confirmed working on desktop and mobile by the maintainer. Persistence and Marketplace installation still need explicit verification.**
 
 Add persistent device notes directly to the native Home Assistant device information page. Record battery changes, pairing instructions, installation locations, maintenance details, and troubleshooting tips without creating helpers or editing core files.
 
@@ -16,6 +16,15 @@ Add persistent device notes directly to the native Home Assistant device informa
 
 Initial target: Home Assistant OS, Core 2026.12.2, frontend 20261125.5. The frontend card uses internal DOM structures; later releases may require adjustments. Live testing is required before stable release.
 
+<!-- ha-marketplace:exclude-start -->
+## Install from Home Assistant Marketplace
+
+[![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jnksr2004&repository=ha-device-notebook&category=integration)
+
+For Home Assistant 2026.11 and later, the built-in Marketplace replaces HACS. Open the badge above, or go to **Settings > Marketplace > Add from link** and enter `jnksr2004/ha-device-notebook`. Connect GitHub in Home Assistant if prompted, select Integration if asked, and open the repository page. Select Install, then restart Core if requested. If you already installed manually, back up first and keep the existing integration entry and note storage; use Install if offered. Do not delete notes to migrate. If the Marketplace refuses to adopt the manual installation, report the exact message before removing any files.
+
+The repository is not yet in the default catalog; this is a custom repository installation test. The default branch contains the working alpha. A versioned GitHub release and passing distribution checks are still required before catalog submission.
+
 ## Manual installation
 
 1. Make a configuration backup.
@@ -25,7 +34,8 @@ Initial target: Home Assistant OS, Core 2026.12.2, frontend 20261125.5. The fron
 5. Hard-refresh your browser (Ctrl+Shift+R on Windows).
 6. Open a device from Settings > Devices & services > Devices. Find Device Notes below Activity; click the pencil, enter a note and save. Save an empty note to clear it.
 
-The repository includes HACS-format metadata for community distribution, but Marketplace/HACS installation has not been validated and the integration is not listed in the catalog. Manual installation is recommended for this alpha.
+Manual installation remains available as a fallback.
+<!-- ha-marketplace:exclude-end -->
 
 
 ## Troubleshooting

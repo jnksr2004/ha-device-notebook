@@ -6,7 +6,12 @@
 - Search from the document across open shadow roots and add attachment diagnostics.
 - Bump the frontend module cache key. Existing notes and config entries are retained.
 
-Live validation remains pending.
+Device card appearance confirmed on desktop and mobile. Persistence and distribution testing remain pending.
+
+### Distribution preparation (no runtime version change)
+
+- Added Marketplace installation instructions and My Home Assistant badge.
+- Added local brand icon and HACS/hassfest validation jobs.
 
 ## 0.1.0 — Alpha preview
 

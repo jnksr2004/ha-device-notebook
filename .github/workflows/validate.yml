@@ -21,3 +21,19 @@ jobs:
         run: |
           python3 -m json.tool hacs.json >/dev/null
           find custom_components -name '*.json' -exec python3 -m json.tool {} /dev/null \;
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@d556e736723344f83838d08488c983a15381059a
+        with:
+          category: integration
+          comment: "false"
