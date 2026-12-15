@@ -1,4 +1,4 @@
-/* Device Notebook 0.1.0 — local-only native device page enhancement. */
+/* Device Notebook 0.1.1 — local-only native device page enhancement. */
 (() => {
   const TAG = 'device-notebook-card';
   if (customElements.get(TAG)) return;
@@ -53,7 +53,7 @@
     constructor() {
       super();
       this.attachShadow({mode: 'open'});
-      this.serial = 0; this.id = null; this.record = null;
+      this.serial = 0; this.deviceId = null; this.record = null;
       this.editing = false; this.busy = false; this.error = '';
       this.draft = ''; this.hass = null;
       const style = el('style');
@@ -84,13 +84,13 @@
     }
     context(hass, id) {
       this.hass = hass;
-      if (this.id === id) return;
-      this.id = id; this.record = null; this.editing = false;
+      if (this.deviceId === id) return;
+      this.deviceId = id; this.record = null; this.editing = false;
       this.draft = ''; this.error = ''; this.busy = false;
       this.load();
     }
     async load() {
-      const serial = ++this.serial, id = this.id;
+      const serial = ++this.serial, id = this.deviceId;
       this.busy = true; this.error = ''; this.render();
       try {
         const record = await this.hass.callWS({type:'device_notebook/get', device_id:id});
@@ -109,7 +109,7 @@
     }
     async save() {
       if (!this.record || this.busy) return;
-      const serial = ++this.serial, id = this.id, draft = this.draft;
+      const serial = ++this.serial, id = this.deviceId, draft = this.draft;
       this.busy = true; this.error = ''; this.render();
       try {
         const result = await this.hass.callWS({type:'device_notebook/set', device_id:id, text:draft, expected_revision:this.record.revision});
@@ -173,28 +173,34 @@
     }
     return null;
   }
-  let page = null, card = null, warned = false;
+  let page = null, card = null, warned = false, status = '';
+  function report(next) {
+    if (status === next) return;
+    status = next;
+    console.debug('[Device Notebook] ' + next);
+  }
   function tick() {
     try {
       const route = location.pathname.match(/^\/config\/devices\/device\/([^/]+)\/?$/);
-      if (!route) { card?.remove(); card = null; page = null; return; }
-      if (!page?.isConnected) page = findPage(document.querySelector('home-assistant')?.shadowRoot || document);
-      if (!page?.shadowRoot || page.deviceId !== route[1]) return;
+      if (!route) { card?.remove(); card = null; page = null; status = ''; return; }
+      if (!page?.isConnected || page.deviceId !== route[1]) page = findPage(document);
+      if (!page?.shadowRoot || page.deviceId !== route[1]) { report('Waiting for native device page'); return; }
       const hass = page.hass;
-      if (!hass?.user?.is_admin || typeof hass.callWS !== 'function') { card?.remove(); card = null; return; }
+      if (!hass?.user?.is_admin || typeof hass.callWS !== 'function') { card?.remove(); card = null; report('Waiting for administrator session'); return; }
       const cols = [...page.shadowRoot.querySelectorAll('.container > .column')];
-      if (!cols.length) return;
+      if (!cols.length) { report('Waiting for device columns'); return; }
       const activity = page.shadowRoot.querySelector('ha-logbook');
       const target = activity?.closest('.column') || cols.at(-1);
-      if (!card) card = document.createElement(TAG);
+      if (!card || !(card instanceof NotebookCard)) card = new NotebookCard();
       if (card.parentElement !== target || target.lastElementChild !== card) target.append(card);
       card.context(hass, page.deviceId);
+      report('Device Notes card attached');
     } catch (err) {
       if (!warned) { console.warn('[Device Notebook] Could not attach card', err); warned = true; }
     } finally {
       setTimeout(tick, location.pathname.startsWith('/config/devices/device/') ? 400 : 1200);
     }
   }
-  console.info('[Device Notebook] 0.1.0 loaded');
+  console.info('[Device Notebook] 0.1.1 loaded');
   tick();
 })();

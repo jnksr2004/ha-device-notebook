@@ -1,6 +1,6 @@
 # HA Device Notebook
 
-**Alpha preview — v0.1.0. Not yet tested on a live Home Assistant installation.**
+**Alpha preview — v0.1.1. Not yet tested on a live Home Assistant installation.**
 
 Add persistent device notes directly to the native Home Assistant device information page. Record battery changes, pairing instructions, installation locations, maintenance details, and troubleshooting tips without creating helpers or editing core files.
 
@@ -36,9 +36,13 @@ The repository includes HACS-format metadata for community distribution, but Mar
 - Edit the same device in two browsers. The second save should report a conflict. Copy your draft before cancelling to reload, then merge manually.
 - Resize the browser and verify placement. Sign in as a non-admin and verify the card is not shown.
 
+## Upgrading from 0.1.0
+
+Replace the existing integration folder with the updated source, restart Core, and hard-refresh. Do not remove the config entry or storage file. Version 0.1.1 fixes a custom-element constructor error that prevented the notes card from appearing.
+
 ## Troubleshooting
 
-If the integration is missing, verify the directory and restart Core. Check Settings > System > Logs for `device_notebook`. If the integration loads but the card is missing, use an admin account, hard-refresh, and open a device page (not an entity dialog). F12 > Console should show `[Device Notebook] 0.1.0 loaded`. The Network tab should show `/device_notebook/device-notebook.js?v=0.1.0` loading successfully.
+If the integration is missing, verify the directory and restart Core. Check Settings > System > Logs for `device_notebook`. If the integration loads but the card is missing, use an admin account, hard-refresh, and open a device page (not an entity dialog). F12 > Console should show `[Device Notebook] 0.1.1 loaded`. The Network tab should show `/device_notebook/device-notebook.js?v=0.1.1` loading successfully. Enable Verbose messages in the console to see attachment status, such as `Waiting for native device page` or `Device Notes card attached`.
 
 Report errors using the issue tracker, but remove private URLs, device identifiers, access tokens and notes from logs or screenshots.
 
