@@ -27,18 +27,6 @@ Initial target: Home Assistant OS, Core 2026.12.2, frontend 20261125.5. The fron
 
 The repository includes HACS-format metadata for community distribution, but Marketplace/HACS installation has not been validated and the integration is not listed in the catalog. Manual installation is recommended for this alpha.
 
-## Smoke test
-
-- Add a battery replacement note to a test device, refresh and verify persistence.
-- Open a second device; its notes should be independent.
-- Edit and cancel; confirm the saved content has not changed.
-- Save a note and restart Core; verify persistence.
-- Edit the same device in two browsers. The second save should report a conflict. Copy your draft before cancelling to reload, then merge manually.
-- Resize the browser and verify placement. Sign in as a non-admin and verify the card is not shown.
-
-## Upgrading from 0.1.0
-
-Replace the existing integration folder with the updated source, restart Core, and hard-refresh. Do not remove the config entry or storage file. Version 0.1.1 fixes a custom-element constructor error that prevented the notes card from appearing.
 
 ## Troubleshooting
 
