@@ -2,9 +2,13 @@
 from pathlib import Path
 from homeassistant.components.frontend import add_extra_js_url, remove_extra_js_url
 from homeassistant.components.http import StaticPathConfig
+from homeassistant.helpers import config_validation as cv
 from .const import DOMAIN, URL
 from .storage import Notebook
 from .websocket_api import register
+
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass, config):

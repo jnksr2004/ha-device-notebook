@@ -1,19 +1,19 @@
 {
   "domain": "device_notebook",
   "name": "Device Notebook",
-  "version": "0.1.1",
+  "codeowners": [
+    "@jnksr2004"
+  ],
   "config_flow": true,
   "dependencies": [
     "frontend",
     "http",
     "websocket_api"
   ],
-  "codeowners": [
-    "@jnksr2004"
-  ],
   "documentation": "https://github.com/jnksr2004/ha-device-notebook",
-  "issue_tracker": "https://github.com/jnksr2004/ha-device-notebook/issues",
   "integration_type": "service",
   "iot_class": "local_push",
-  "requirements": []
+  "issue_tracker": "https://github.com/jnksr2004/ha-device-notebook/issues",
+  "requirements": [],
+  "version": "0.1.1"
 }
