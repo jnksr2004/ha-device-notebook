@@ -1,0 +1,23 @@
+name: Validate source
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python syntax
+        run: python3 -m compileall -q custom_components
+      - name: JavaScript syntax
+        run: node --check custom_components/device_notebook/frontend/device-notebook.js
+      - name: JSON syntax
+        run: |
+          python3 -m json.tool hacs.json >/dev/null
+          find custom_components -name '*.json' -exec python3 -m json.tool {} /dev/null \;
