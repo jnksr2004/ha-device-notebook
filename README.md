@@ -23,7 +23,6 @@ Initial target: Home Assistant OS, Core 2026.12.2, frontend 20261125.5. The fron
 
 For Home Assistant 2026.11 and later, the built-in Marketplace replaces HACS. Open the badge above, or go to **Settings > Marketplace > Add from link** and enter `jnksr2004/ha-device-notebook`. Connect GitHub in Home Assistant if prompted, select Integration if asked, and open the repository page. Select Install, then restart Core if requested. If you already installed manually, back up first and keep the existing integration entry and note storage; use Install if offered. Do not delete notes to migrate. If the Marketplace refuses to adopt the manual installation, report the exact message before removing any files.
 
-The repository is not yet in the default catalog; this is a custom repository installation test. The default branch contains the working alpha. A versioned GitHub release and passing distribution checks are still required before catalog submission.
 
 ## Manual installation
 
