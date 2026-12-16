@@ -7,7 +7,7 @@ Add persistent device notes directly to the native Home Assistant device informa
 ## Features
 
 - Always-visible Device Notes card below Activity (or at the end of the last column if Activity is unavailable).
-- Pencil button, multiline editing, Save and Cancel.
+- Multiline editing, Save and Cancel.
 - Independent notes per device ID, with basic Markdown and last-modified timestamps.
 - Local persistent storage, administrator-only read/write access, and conflicting-edit detection.
 - Native theme colors; no external services or dependencies.
